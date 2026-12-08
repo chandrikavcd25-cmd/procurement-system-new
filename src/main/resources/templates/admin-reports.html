@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Reports</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff, #fce7f3);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #4338ca;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #334155;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .btn:hover {
+            background: #3730a3;
+        }
+
+        h3 {
+            color: #1e293b;
+            margin-bottom: 18px;
+        }
+
+        .report-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .report-card {
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .report-card:nth-child(1) {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        }
+
+        .report-card:nth-child(2) {
+            background: linear-gradient(135deg, #10b981, #047857);
+        }
+
+        .report-card:nth-child(3) {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .report-card:nth-child(4) {
+            background: linear-gradient(135deg, #ec4899, #be185d);
+        }
+
+        .report-icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>📊 Procurement Reports</h1>
+    <h2>Reports Dashboard</h2>
+
+    <p>View procurement activities and supplier information.</p>
+
+    <a th:href="@{/admin/dashboard}" class="btn">
+        ← Back to Dashboard
+    </a>
+
+    <h3>Available Reports</h3>
+
+    <ul class="report-list">
+        <li class="report-card">
+            <span class="report-icon">🏢</span>
+            Supplier Report
+        </li>
+
+        <li class="report-card">
+            <span class="report-icon">👥</span>
+            Employee Report
+        </li>
+
+        <li class="report-card">
+            <span class="report-icon">🛒</span>
+            Purchase Report
+        </li>
+
+        <li class="report-card">
+            <span class="report-icon">⏳</span>
+            Pending Request Report
+        </li>
+    </ul>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Management</title><style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        margin: 0;
+        padding: 30px;
+        color: #1e293b;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .header {
+        background: linear-gradient(120deg, #1e3a8a, #2563eb);
+        color: white;
+        padding: 30px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0 0 10px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    }
+
+    h2 {
+        color: #1e40af;
+        margin-top: 0;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font-size: 15px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+    button {
+        margin-top: 18px;
+        padding: 13px 24px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #1e40af;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+    }
+
+    th {
+        background: #1e40af;
+        color: white;
+        padding: 15px;
+        text-align: left;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:hover {
+        background: #eff6ff;
+    }
+
+    .empty {
+        text-align: center;
+        color: #64748b;
+        padding: 25px;
+    }
+
+    .back {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #ea580c;
+        color: white;
+        text-decoration: none;
+        border-radius: 7px;
+        font-weight: bold;
+    }
+
+    .back:hover {
+        background: #c2410c;
+    }
+
+    @media(max-width: 650px) {
+        body {
+            padding: 15px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head><body><div class="container"><div class="header">
+    <h1>SUPPLIER MANAGEMENT</h1>
+    <p>Procurement Management System</p>
+    <p>Register and manage your organization's suppliers.</p>
+</div>
+
+<div class="card">
+
+    <h2>Add New Supplier</h2>
+
+    <form th:action="@{/admin/suppliers/add}"
+          th:object="${supplier}"
+          method="post">
+
+        <div class="form-grid">
+
+            <input type="text"
+                   th:field="*{name}"
+                   placeholder="Supplier Name"
+                   required>
+
+            <input type="text"
+                   th:field="*{contact}"
+                   placeholder="Contact Number"
+                   required>
+
+            <input type="email"
+                   th:field="*{email}"
+                   placeholder="Email Address"
+                   required>
+
+        </div>
+
+        <button type="submit">
+            + Add Supplier
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Registered Suppliers</h2>
+
+    <p>View all suppliers registered in the system.</p>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Supplier ID</th>
+                    <th>Supplier Name</th>
+                    <th>Contact Number</th>
+                    <th>Email Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="s : ${suppliers}">
+
+                    <td th:text="${s.supplierId}"></td>
+                    <td th:text="${s.name}"></td>
+                    <td th:text="${s.contact}"></td>
+                    <td th:text="${s.email}"></td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(suppliers)}">
+                    <td colspan="4" class="empty">
+                        No suppliers registered yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a th:href="@{/admin-dashboard}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</div></body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Notifications</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>🔔 Supplier Notifications</h1>
+
+        <p>Check new orders and procurement notifications.</p>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+
+            <h3>Total Notifications</h3>
+
+            <h2 th:text="${notifications != null ? #lists.size(notifications) : 0}">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>New Notifications</h3>
+
+            <h2 th:text="${newCount != null ? newCount : 0}">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Read Notifications</h3>
+
+            <h2 th:text="${readCount != null ? readCount : 0}">
+                0
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- Notification Details -->
+
+    <div class="card">
+
+        <h2>📢 Notification Details</h2>
+
+        <p>Here you can view important procurement updates.</p>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Notification ID</th>
+
+                    <th>Message</th>
+
+                    <th>Type</th>
+
+                    <th>Date</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <!-- Empty Message -->
+
+                <tr th:if="${notifications == null or #lists.isEmpty(notifications)}">
+
+                    <td colspan="5" style="text-align:center;">
+
+                        No new notifications available.
+
+                    </td>
+
+                </tr>
+
+
+                <!-- Notification Records -->
+
+                <tr th:each="notification : ${notifications}">
+
+                    <td th:text="${notification.notificationId}">
+                        N001
+                    </td>
+
+                    <td th:text="${notification.message}">
+                        New purchase order received.
+                    </td>
+
+                    <td th:text="${notification.type}">
+                        Order
+                    </td>
+
+                    <td th:text="${notification.date}">
+                        2026-12-08
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${notification.status != null ? #strings.toLowerCase(notification.status) : 'pending'}"
+                              th:text="${notification.status}">
+                            New
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Information Card -->
+
+    <div class="card">
+
+        <h2>💡 Notification Information</h2>
+
+        <p>
+            Notifications help suppliers stay updated about
+            purchase orders, quotations and delivery activities.
+        </p>
+
+        <p>
+            Check this page regularly for important procurement updates.
+        </p>
+
+    </div>
+
+
+    <!-- Back Button -->
+
+    <a th:href="@{/supplier-dashboard}" class="back-link">
+
+        ← Back to Supplier Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

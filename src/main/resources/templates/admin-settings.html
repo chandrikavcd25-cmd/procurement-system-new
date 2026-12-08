@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>System Settings</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #4f46e5;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .settings-card {
+            background: #f4f6ff;
+            border-left: 6px solid #6366f1;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .settings-card h3 {
+            color: #4338ca;
+            margin-top: 0;
+        }
+
+        .settings-card p {
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #3730a3;
+        }
+
+        .footer {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚙️ System Settings</h1>
+
+    <h2>Procurement Management Settings</h2>
+
+    <p class="description">
+        System configuration and administration information.
+    </p>
+
+    <div class="settings-card">
+        <h3>🏢 Application Information</h3>
+        <p><strong>Application:</strong> Procurement Management System</p>
+        <p><strong>Framework:</strong> Spring Boot</p>
+        <p><strong>Template Engine:</strong> Thymeleaf</p>
+    </div>
+
+    <div class="settings-card">
+        <h3>🗄️ Database Information</h3>
+        <p><strong>Database:</strong> MariaDB</p>
+        <p><strong>Database Management:</strong> Spring Data JPA</p>
+    </div>
+
+    <div class="settings-card">
+        <h3>🔐 Administration</h3>
+        <p>Manage procurement activities and monitor system operations.</p>
+        <p>Only authorized administrators should access system settings.</p>
+    </div>
+
+    <div class="footer">
+        <a href="/admin/dashboard" class="btn">⬅ Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

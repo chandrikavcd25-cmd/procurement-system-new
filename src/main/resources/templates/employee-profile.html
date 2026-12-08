@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Profile</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #f1f5ff;
+}
+.header {
+    background: linear-gradient(120deg,#4338ca,#7c3aed,#0891b2);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+.profile {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000012;
+}
+.avatar {
+    width: 95px;
+    height: 95px;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    margin: 0 auto 20px;
+}
+h2 { text-align: center; color: #4338ca; }
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+    color: #374151;
+}
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+}
+.back {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>👤 My Employee Profile</h1>
+    <p>View your employee information.</p>
+</div>
+
+<div class="profile">
+    <div class="avatar">👤</div>
+    <h2>Employee Information</h2>
+
+    <label>Employee Name</label>
+    <input type="text" placeholder="Enter employee name">
+
+    <label>Employee Email</label>
+    <input type="email" placeholder="Enter employee email">
+
+    <label>Department</label>
+    <input type="text" placeholder="Enter department">
+
+    <label>Employee ID</label>
+    <input type="text" placeholder="Enter employee ID">
+
+    <label>Designation</label>
+    <input type="text" placeholder="Enter designation">
+
+    <a href="/employee" class="back">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

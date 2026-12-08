@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #ea580c, #f59e0b);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 17px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card h2 {
+            color: #1f2937;
+            font-size: 21px;
+        }
+
+        .dashboard-card p {
+            color: #555;
+            line-height: 1.6;
+            min-height: 65px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 15px;
+            border: none;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .logout {
+            background: #ea580c;
+        }
+
+        .logout:hover {
+            background: #c2410c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>📦 SUPPLIER DASHBOARD</h1>
+
+        <p>Procurement Management System</p>
+
+    </div>
+
+
+    <!-- Welcome Section -->
+
+    <div class="card">
+
+        <h2>Welcome, Supplier!</h2>
+
+        <p>
+            Manage your orders, quotations and delivery
+            activities from one place.
+        </p>
+
+    </div>
+
+
+    <!-- Dashboard Sections -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- 1. Purchase Orders -->
+
+        <div class="dashboard-card">
+
+            <h2>📦 Purchase Orders</h2>
+
+            <p>
+                View purchase orders received from the organization.
+            </p>
+
+            <a th:href="@{/supplier/orders}" class="btn">
+                View Orders
+            </a>
+
+        </div>
+
+
+        <!-- 2. Quotations -->
+
+        <div class="dashboard-card">
+
+            <h2>💰 Quotations</h2>
+
+            <p>
+                Submit and manage product quotations.
+            </p>
+
+            <a th:href="@{/supplier/quotations}" class="btn">
+                Manage Quotations
+            </a>
+
+        </div>
+
+
+        <!-- 3. Delivery Management -->
+
+        <div class="dashboard-card">
+
+            <h2>🚚 Delivery Management</h2>
+
+            <p>
+                Track and update delivery information.
+            </p>
+
+            <a th:href="@{/supplier/deliveries}" class="btn">
+                Manage Deliveries
+            </a>
+
+        </div>
+
+
+        <!-- 4. Order History -->
+
+        <div class="dashboard-card">
+
+            <h2>📋 Order History</h2>
+
+            <p>
+                View previous purchase orders and transactions.
+            </p>
+
+            <a th:href="@{/supplier/order-history}" class="btn">
+                View History
+            </a>
+
+        </div>
+
+
+        <!-- 5. Supplier Profile -->
+
+        <div class="dashboard-card">
+
+            <h2>👤 Supplier Profile</h2>
+
+            <p>
+                View and manage your supplier details.
+            </p>
+
+            <a th:href="@{/supplier/profile}" class="btn">
+                My Profile
+            </a>
+
+        </div>
+
+
+        <!-- 6. Notifications -->
+
+        <div class="dashboard-card">
+
+            <h2>🔔 Notifications</h2>
+
+            <p>
+                Check new orders and procurement notifications.
+            </p>
+
+            <a th:href="@{/supplier/notifications}" class="btn">
+                View Notifications
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Logout -->
+
+    <div class="card" style="text-align:center; margin-top:25px;">
+
+        <a th:href="@{/logout}" class="btn logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 Procurement Management System</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

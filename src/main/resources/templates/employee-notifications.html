@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Notifications</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f4f8;
+            padding: 35px;
+            color: #263248;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #263b80, #7655c7);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .notification {
+            background: white;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #7655c7;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .notification h3 {
+            margin-bottom: 8px;
+            color: #263b80;
+        }
+
+        .notification p {
+            color: #687386;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #263b80;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Notifications</h1>
+        <p>Stay updated with your procurement activities.</p>
+    </div>
+
+    <div class="notification">
+        <h3>Welcome to the Employee Dashboard</h3>
+        <p>You can submit purchase requests and track your procurement activities here.</p>
+    </div>
+
+    <div class="notification">
+        <h3>Purchase Request Updates</h3>
+        <p>Check the Purchase Requests section to view the latest status of your requests.</p>
+    </div>
+
+    <div class="notification">
+        <h3>Supplier Information</h3>
+        <p>Visit the Suppliers section to view supplier information.</p>
+    </div>
+
+    <a th:href="@{/employee}" class="back">Back to Dashboard</a>
+
+</div>
+</body>
+</html>

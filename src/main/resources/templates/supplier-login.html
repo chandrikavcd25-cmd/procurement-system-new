@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+
+<div class="login-container">
+
+    <div style="text-align:center;">
+        <h1 style="color:#ea580c;">🏢 Supplier Login</h1>
+        <p>Procurement Management System</p>
+        <p>Welcome to the Supplier Portal!</p>
+    </div>
+
+    <form onsubmit="event.preventDefault(); window.location.href='/supplier-dashboard';">
+
+        <label>Supplier Username</label>
+        <input type="text"
+               placeholder="Enter supplier username"
+               required>
+
+        <label>Password</label>
+
+        <div class="password-wrapper">
+            <input type="password"
+                   id="supplierPassword"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="button"
+                    onclick="togglePassword('supplierPassword', this)"
+                    aria-label="Show password">👁</button>
+        </div>
+
+        <button type="submit"
+                style="width:100%; background:#ea580c;">
+            Login as Supplier
+        </button>
+
+    </form>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/" style="color:#ea580c;">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

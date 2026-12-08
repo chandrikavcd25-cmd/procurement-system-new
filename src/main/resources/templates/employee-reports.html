@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Reports</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #f1f5ff;
+    color: #263248;
+}
+.header {
+    background: linear-gradient(120deg,#312e81,#6366f1,#06b6d4);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
+h2 { color: #4338ca; }
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 650px;
+}
+th {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 14px;
+    text-align: left;
+}
+td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+}
+.status {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    background: #4338ca;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📊 Employee Reports</h1>
+    <p>Track your procurement requests and their status.</p>
+</div>
+
+<div class="container">
+    <h2>My Purchase Request Report</h2>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Purpose</th>
+            <th>Status</th>
+            <th>Requested Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="req : ${requests}">
+            <td th:text="${req.employeeName}"></td>
+            <td th:text="${req.itemName}"></td>
+            <td th:text="${req.quantity}"></td>
+            <td th:text="${req.purpose}"></td>
+            <td><span class="status" th:text="${req.status}"></span></td>
+            <td th:text="${req.requestedAt}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(requests)}">
+            <td colspan="6" style="text-align:center">
+                No purchase requests available.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <a th:href="@{/employee}" class="back">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

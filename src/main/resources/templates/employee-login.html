@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+
+<div class="login-container">
+
+    <div style="text-align:center;">
+        <h1 style="color:#059669;">👩‍💻 Employee Login</h1>
+        <p>Procurement Management System</p>
+        <p>Welcome to the Employee Portal!</p>
+    </div>
+
+    <form onsubmit="event.preventDefault(); window.location.href='/employee';">
+
+        <label>Employee Username</label>
+        <input type="text"
+               placeholder="Enter employee username"
+               required>
+
+        <label>Password</label>
+
+        <div class="password-wrapper">
+            <input type="password"
+                   id="employeePassword"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="button"
+                    onclick="togglePassword('employeePassword', this)"
+                    aria-label="Show password">👁</button>
+        </div>
+
+        <button type="submit"
+                style="width:100%; background:#059669;">
+            Login as Employee
+        </button>
+
+    </form>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/" style="color:#059669;">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

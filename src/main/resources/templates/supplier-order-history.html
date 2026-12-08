@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Order History</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>Supplier Order History</h1>
+        <p>View your previous purchase orders and transactions.</p>
+    </div>
+
+    <div class="card">
+        <h2>Previous Orders</h2>
+
+        <div th:if="${orders != null and !orders.isEmpty()}">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="${order.orderId}">1</td>
+
+                        <td th:text="${order.productName}">
+                            Sample Product
+                        </td>
+
+                        <td th:text="${order.quantity}">10</td>
+
+                        <td th:text="${order.unitPrice}">
+                            100.00
+                        </td>
+
+                        <td>
+                            <span class="status"
+                                  th:classappend="${order.status != null ? #strings.toLowerCase(order.status) : 'pending'}"
+                                  th:text="${order.status != null ? order.status : 'Pending'}">
+                                Completed
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div th:if="${orders == null or orders.isEmpty()}">
+            <p>No previous orders available yet.</p>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a th:href="@{/supplier-dashboard}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>

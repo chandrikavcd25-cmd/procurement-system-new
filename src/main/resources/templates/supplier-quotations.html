@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Quotations</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>💰 Supplier Quotations</h1>
+        <p>Submit and manage your product quotations.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>Total Quotations</h3>
+            <h2 th:text="${quotations != null ? #lists.size(quotations) : 0}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Quotations</h3>
+            <h2 th:text="${pendingCount != null ? pendingCount : 0}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Approved Quotations</h3>
+            <h2 th:text="${approvedCount != null ? approvedCount : 0}">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Quotation Details -->
+    <div class="card">
+
+        <h2>📋 Quotation Details</h2>
+        <p>View the quotations submitted by your company.</p>
+
+        <div class="table-container">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Quotation ID</th>
+                        <th>Product Name</th>
+                        <th>Price (₹)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- Empty Message -->
+                    <tr th:if="${quotations == null or #lists.isEmpty(quotations)}">
+                        <td colspan="4" style="text-align: center;">
+                            No quotations available yet.
+                        </td>
+                    </tr>
+
+                    <!-- Quotation Records -->
+                    <tr th:each="quotation : ${quotations}">
+
+                        <td th:text="${quotation.id}">QTN001</td>
+
+                        <td th:text="${quotation.product}">Office Chairs</td>
+
+                        <td th:text="${quotation.price}">2500</td>
+
+                        <td>
+                            <span class="status"
+                                  th:classappend="${quotation.status != null ? #strings.toLowerCase(quotation.status) : 'pending'}"
+                                  th:text="${quotation.status != null ? quotation.status : 'Pending'}">
+                                Pending
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Back Button -->
+        <a th:href="@{/supplier-dashboard}" class="back-link">
+            ← Back to Supplier Dashboard
+        </a>
+
+    </div>
+
+    <!-- Information Card -->
+    <div class="card">
+
+        <h3>💡 Quotation Information</h3>
+
+        <p>
+            Suppliers can use this section to monitor quotation
+            submissions and check their approval status.
+        </p>
+
+        <p>
+            Pending quotations are waiting for administrator review.
+        </p>
+
+        <p>
+            Approved quotations have been accepted by the organization.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

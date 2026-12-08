@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Delivery Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            margin: 0;
+            padding: 30px 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #ea580c;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px;
+            color: #9a3412;
+            font-size: 15px;
+        }
+
+        .summary-card p {
+            margin: 0;
+            font-size: 27px;
+            font-weight: bold;
+            color: #ea580c;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 600px;
+        }
+
+        th {
+            background: #ea580c;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #fff7ed;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .delivered {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .transit {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #ea580c;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #c2410c;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Delivery Management</h1>
+
+    <p class="subtitle">
+        Track and manage your supplier delivery information.
+    </p>
+
+    <!-- Delivery Summary -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <h3>Total Deliveries</h3>
+            <p th:text="${totalDeliveries}">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Delivered</h3>
+            <p th:text="${deliveredCount}">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>In Transit</h3>
+            <p th:text="${inTransitCount}">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending</h3>
+            <p th:text="${pendingCount}">0</p>
+        </div>
+
+    </div>
+
+    <!-- Delivery Details -->
+
+    <h2>Delivery Details</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Delivery ID</th>
+                    <th>Order ID</th>
+                    <th>Delivery Date</th>
+                    <th>Delivery Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:if="${deliveries == null or #lists.isEmpty(deliveries)}">
+                    <td colspan="4" class="empty-message">
+                        No deliveries available yet.
+                    </td>
+                </tr>
+
+                <tr th:each="delivery : ${deliveries}">
+
+                    <td th:text="${delivery.id}">DL-201</td>
+
+                    <td th:text="${delivery.orderId}">PO-1001</td>
+
+                    <td th:text="${delivery.date}">
+                        15-Dec-2026
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${delivery.status == 'Delivered'} ? ' delivered' :
+                              (${delivery.status == 'In Transit'} ? ' transit' :
+                              (${delivery.status == 'Cancelled'} ? ' cancelled' : ' pending'))"
+                              th:text="${delivery.status}">
+                            Processing
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a th:href="@{/supplier-dashboard}" class="back-btn">
+        &#8592; Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

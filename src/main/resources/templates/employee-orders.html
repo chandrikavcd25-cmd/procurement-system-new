@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purchase Orders</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5ff;
+            color: #263248;
+        }
+        header {
+            background: linear-gradient(120deg, #3448c5, #762fc1);
+            color: white;
+            padding: 28px 5%;
+        }
+        header h1 { margin: 0 0 8px; }
+        header p { margin: 0; opacity: .9; }
+        main { padding: 30px 5%; }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+        .back {
+            text-decoration: none;
+            background: #3448c5;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+        }
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 5px 20px #25365b12;
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f6;
+        }
+        th { background: #f3f4ff; color: #414db0; }
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .approved { background: #d9f8e7; color: #137844; }
+        .pending { background: #fff0c9; color: #946000; }
+        .delivered { background: #dceaff; color: #2456a5; }
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #778197;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📦 My Purchase Orders</h1>
+    <p>View and track your purchase orders</p>
+</header>
+
+<main>
+    <div class="topbar">
+        <h2>Purchase Order History</h2>
+        <a class="back" th:href="@{/employee}">← Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Order Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Sample display rows -->
+                <tr>
+                    <td>PO-1001</td>
+                    <td>Office Chairs</td>
+                    <td>10</td>
+                    <td>08-12-2026</td>
+                    <td>₹25,000</td>
+                    <td><span class="status approved">Approved</span></td>
+                </tr>
+                <tr>
+                    <td>PO-1002</td>
+                    <td>Printer Paper</td>
+                    <td>50</td>
+                    <td>06-12-2026</td>
+                    <td>₹5,000</td>
+                    <td><span class="status pending">Processing</span></td>
+                </tr>
+                <tr>
+                    <td>PO-1003</td>
+                    <td>Computer Mouse</td>
+                    <td>15</td>
+                    <td>04-12-2026</td>
+                    <td>₹7,500</td>
+                    <td><span class="status delivered">Delivered</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="empty">
+            These are sample purchase orders. They are not connected to the database yet.
+        </p>
+    </div>
+</main>
+
+</body>
+</html>
